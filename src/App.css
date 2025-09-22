@@ -4,7 +4,11 @@
 *::after { box-sizing: border-box; }
 
 html, body { height: 100%; }
-body { margin: 0; font-family: 'Pretendard', system-ui, -apple-system, sans-serif; }
+body { 
+  margin: 0; 
+  font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+}
 
 /* 뷰포트 메타 태그도 HTML <head>에 꼭 추가:
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,15 +17,25 @@ body { margin: 0; font-family: 'Pretendard', system-ui, -apple-system, sans-seri
 /* ===== 레이아웃 ===== */
 .home-container,
 .explore-container {
-  padding: 20px;
-  max-width: 800px;
-  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  max-width: none; /* remove narrow fixed width to honor responsive gutters */
+  margin: 0;
+  background-color: #f8fafc;
+  min-height: 100vh;
 }
 
 .section-title {
   font-size: 28px;
   font-weight: bold;
   margin-bottom: 20px;
+}
+
+/* ===== 헤더 스타일 업데이트 ===== */
+.header-container {
+  background: linear-gradient(135deg, #448fff 0%, #4833d0 100%);
+  padding: 16px;
+  color: white;
 }
 
 /* ===== 카드 ===== */
@@ -79,7 +93,6 @@ body { margin: 0; font-family: 'Pretendard', system-ui, -apple-system, sans-seri
   position: absolute;
   bottom: 0; left: 0;
   width: 100%; height: 2px;
-  /* ⬇️ 문법 오타 수정: linear-gradient 사용 */
   background: linear-gradient(to right, rgba(68,143,255,1), rgba(72,51,208,1));
   border-radius: 1px;
 }
@@ -147,12 +160,18 @@ body { margin: 0; font-family: 'Pretendard', system-ui, -apple-system, sans-seri
   /* 콘텐츠 컨테이너 2종 모두 보정(겹침 방지) */
   .home-container,
   .explore-container {
-    background: #fff;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: #f8fafc;
+    border-radius: 0;
     overflow: hidden;
     min-height: 100dvh; /* 주소창 변화 대응 */
     min-height: 100vh;  /* 폴백 */
     padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 헤더 그라데이션 배경 */
+  .header-container {
+    background: linear-gradient(135deg, #448fff 0%, #4833d0 100%);
+    border-radius: 0;
   }
 
   /* 헤더: 클래스가 실제 DOM에 있어야 적용됨! */
