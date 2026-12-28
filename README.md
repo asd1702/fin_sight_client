@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> 이 레포는 [fin_sight_server](https://github.com/asd1702/fin_sight_server)의 [`frontend/`](https://github.com/asd1702/fin_sight_server/tree/main/frontend)로 통합되었습니다. 커밋 이력도 함께 옮겼으며, 이 레포는 더 이상 관리하지 않습니다.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
